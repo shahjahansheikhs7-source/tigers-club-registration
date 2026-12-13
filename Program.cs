@@ -10,8 +10,9 @@ namespace TigersSoccerClub
         private static readonly Dictionary<string, (double Fee, double Jersey)> prices =
             new Dictionary<string, (double Fee, double Jersey)>
             {
-                { "kids",   (150, 100) },
-                { "adults", (230, 120) }
+                { "kids",    (150, 100) },
+                { "adults",  (230, 120) },
+                { "seniors", (180, 120) }   // WEEK 6 CHANGE 1: new seniors category
             };
 
         public static IEnumerable<string> Types => prices.Keys;
@@ -147,6 +148,11 @@ namespace TigersSoccerClub
             Console.WriteLine($"Highest spending player(s): {string.Join(", ", topNames)} - ${highest:F2}");
             Console.WriteLine($"Lowest spending player(s):  {string.Join(", ", lowNames)} - ${lowest:F2}");
             Console.WriteLine($"Total collected by the club: ${registrations.Sum(r => r.Total):F2}");
+
+            // WEEK 6 CHANGE 2: total for each registration
+            Console.WriteLine("---------------------------------------------------------");
+            foreach (var reg in registrations)
+                Console.WriteLine($"Registration {reg.Number}: {reg.Players.Count} player(s), total ${reg.Total:F2}");
         }
     }
 }
